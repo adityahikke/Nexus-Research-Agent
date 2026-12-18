@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexus Research · Multi-Agent AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="bg"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><div class="grid"></div></div>
+<div class="bar"><i id="bar"></i></div>
+
+<header class="nav">
+  <a class="logo" href="/"><span class="mark"></span>Nexus Research</a>
+  <span class="pill" id="pill"><i></i><b id="pillText">Ready</b></span>
+</header>
+
+<main>
+  <!-- Home -->
+  <section class="view on" id="home">
+    <h1 class="title">Four agents.<br>One researched answer.</h1>
+    <p class="lead">Ask about anything. A search agent, a reader, a writer and a critic work through it together while you watch.</p>
+    <form class="ask glass" id="form">
+      <input id="topic" type="text" placeholder="What should the agents research?" maxlength="300" autocomplete="off" required>
+      <button class="btn" type="submit"><span>Start research</span></button>
+    </form>
+    <p class="hint" id="formErr" hidden></p>
+  </section>
+
+  <!-- Run -->
+  <section class="view" id="run">
+    <div class="runhead">
+      <div><p class="muted">Researching</p><h2 id="runTopic"></h2></div>
+      <div class="clock glass" id="clock">00:00</div>
+    </div>
+
+    <div class="pipe" id="pipe"></div>
+
+    <div class="alert glass" id="alert" hidden>
+      <b>The research stopped</b><p id="alertMsg"></p>
+      <button class="btn small" id="retry"><span>Try again</span></button>
+    </div>
+
+    <div class="console glass" id="consoleBox">
+      <div class="chead"><i></i><i></i><i></i><span>Live agent log</span></div>
+      <div class="clog" id="log"><p class="muted">Waiting for the first agent to start…</p></div>
+    </div>
+
+    <div class="results" id="results" hidden>
+      <div class="rbar">
+        <div class="tabs" id="tabs"></div>
+        <div class="acts">
+          <button class="btn ghost small" id="copy"><span>Copy</span></button>
+          <button class="btn ghost small" id="dl"><span>Download .md</span></button>
+          <button class="btn small" id="again"><span>New research</span></button>
+        </div>
+      </div>
+      <article class="panel glass md" id="panel"></article>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
